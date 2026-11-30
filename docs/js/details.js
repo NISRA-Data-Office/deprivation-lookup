@@ -73,7 +73,7 @@ return `<div class="row scale-row">
         </div>`;
     });
 
-    const summary = `<h2>${esc(pc.slice(0, -3) + ' ' + pc.slice(-3))}</h2>
+    const summary = `<h2><strong>${esc(pc.slice(0, -3) + ' ' + pc.slice(-3))}</strong></h2>
         <table class="table lookup-table">
             <tbody>
                 <tr><th scope="row">Super Output Area (SOA)</th><td>${esc(cleanName(area.label))} (${esc(soa)})</td></tr>
@@ -95,8 +95,8 @@ return `<div class="row scale-row">
         ? `${decile * 10}% most deprived`
         : `${(11-decile) * 10}% least deprived`;
     const scales = `
-    <h3 class="mt-4 mb-1">Multiple Deprivation Measure</h3>
-    <p class="fs-5">Among the <strong>${band}</strong> areas in Northern Ireland</p>
+    <h2 class="mt-4 mb-1"><strong>Multiple Deprivation Measure</strong></h2>
+    <p class="fs-5">Rank <strong>${overallRank}</strong> of <strong>${maxRank}</strong></p>
     <div class="overall-scale">${rankScale(overallRank,maxRank,palette,'below')}</div>
     <hr class="border-dark opacity-100 my-4">
     <h4 class="mb-3">What makes up the overall rank</h4>
