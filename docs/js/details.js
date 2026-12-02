@@ -55,15 +55,6 @@ const rows = dep.indicators
     .map((indicator, i) => {
         const rank = area.ranks[i];
 
-    //     return `<div class="row scale-row${i === 0 ? ' border-bottom border-dark mb-5 pb-2' : ''}">
-    //         <div class="col-12 col-xl-4 text-xl-end">
-    //             <p class="mb-1 fs-5 fw-bold">${esc(cleanIndicator(indicator.name))}</p>
-    //             <p class="mb-0">Rank ${esc(rank)} of ${maxRank}</p>
-    //         </div>
-    //         <div class="col-12 col-xl-8">${rankScale(rank, maxRank, palette)}</div>
-    //     </div>`;
-    // })
-
 return `<div class="row scale-row">
         <div class="col-12 col-xl-3 text-xl-end">
         <p class="mb-0">${esc(cleanIndicator(indicator.name))}</p>
@@ -82,13 +73,6 @@ return `<div class="row scale-row">
             </tbody>
         </table>
         `
-    
-    // const scales = `
-    // <h3 class="mt-4">Rank in each type of deprivation</h3>
-    // <div class="bg-light rounded p-3 mb-4">${rows[0]}</div>
-    // <h3>Types of deprivation that make up the overall rank</h3>
-    // ${rows.slice(1).join('')};
-    // `;
     const overallRank = area.ranks[0];
     const decile = Math.ceil(overallRank / maxRank * 10);
     const band = decile <= 5
@@ -99,13 +83,9 @@ return `<div class="row scale-row">
     <p class="fs-5">Rank <strong>${overallRank}</strong> of <strong>${maxRank}</strong></p>
     <div class="overall-scale">${rankScale(overallRank,maxRank,palette,'below')}</div>
     <hr class="border-dark opacity-100 my-4">
-    <h4 class="mb-3">What makes up the overall rank</h4>
+    <h4 class="mb-3">Deprivation Domain Ranks</h4>
     ${rows.slice(1).join('')}`;
-
     document.getElementById('summary').innerHTML = summary;
     document.getElementById('scales').innerHTML = scales;
 }
-
-
-
 showDetails();

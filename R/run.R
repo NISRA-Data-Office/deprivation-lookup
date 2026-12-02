@@ -10,7 +10,7 @@ lakehouse_file <- function(lakehouse, folder, ...) fs::path(mdm_folder, paste0(l
 
 workbook_path <- lakehouse_file("boundaries", "raw", "NIMDM17_SOAresults (2).xls")
 soa_path <- lakehouse_file("boundaries", "raw", "SOA2011_Esri_Shapefile_0/SOA2011.shp")
-cpd <- read_sf(lakehouse_file("cpd", "raw", "CPDJAN2026/POSTCODES_JAN2026.csv"))
+cpd <- read_sf(lakehouse_file("cpd", "raw", "CPDJUL2026/POSTCODES_JUL2026.csv"))
 
 id_domains <- read_xls(workbook_path, sheet = "IDAC and IDAP")
 names(id_domains)[c(5,7)] <- c("Income Affecting Children", "Income Affecting Older People")
